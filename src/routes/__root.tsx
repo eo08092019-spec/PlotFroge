@@ -216,6 +216,24 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function() {
+  if (typeof window === 'undefined' || !window.Capacitor) return;
+  const { App } = window.Capacitor.Plugins || {};
+  if (!App) return;
+  App.addListener('backButton', ({ canGoBack }) => {
+    if (canGoBack) {
+      window.history.back();
+    } else {
+      App.exitApp();
+    }
+  });
+})();
+`,
+          }}
+        />
       </body>
     </html>
   );

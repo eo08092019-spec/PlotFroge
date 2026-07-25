@@ -91,3 +91,33 @@ bun run go-live    # Build + deploy to Vercel
 ## Admin
 - `/admin` — Admin dashboard (requires is_admin flag)
 - Pending upgrades are processed manually via admin dashboard
+
+## iOS App
+
+### Prerequisites
+- Xcode 16+
+- Apple Developer account
+- Node.js / Bun
+
+### Setup
+```bash
+bun install
+bun run build
+bunx cap sync ios
+bunx cap open ios   # Opens in Xcode
+```
+
+### Run on device/simulator
+1. Open `ios/App/App.xcworkspace` in Xcode
+2. Select your team in Signing & Capabilities
+3. Build and run (Cmd+R)
+
+### Architecture
+The iOS app wraps the Vercel-deployed web app in a Capacitor WebView. All business logic,
+authentication, and data access happen through the web app — the native wrapper provides
+iOS-native status bar styling, splash screen, and back-button/screen-edge-gesture handling.
+
+To update the iOS app after deploying web changes:
+```bash
+bun run ios:update   # Builds web + syncs to iOS project
+```

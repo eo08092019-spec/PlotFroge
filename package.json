@@ -12,9 +12,17 @@
     "format": "prettier --write .",
     "db:push": "drizzle-kit push",
     "db:seed": "bun run src/db/seed.ts",
-    "db:seed-demo": "bun run src/db/seed-demo.ts"
+    "db:seed-demo": "bun run src/db/seed-demo.ts",
+    "ios:sync": "bunx cap sync ios",
+    "ios:open": "bunx cap open ios",
+    "ios:update": "bun run build && bunx cap sync ios"
   },
   "dependencies": {
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/core": "^8.4.2",
+    "@capacitor/ios": "^8.4.2",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.3",
     "@neondatabase/serverless": "^1.1.0",
     "@tanstack/react-router": "^1.158.1",
     "@tanstack/react-start": "^1.158.3",
@@ -24,6 +32,7 @@
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.4.2",
     "@tailwindcss/vite": "^4.1.18",
     "@types/bcryptjs": "^3.0.0",
     "@types/node": "^25.3.0",

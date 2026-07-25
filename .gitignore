@@ -3,3 +3,6 @@ node_modules/
 .env
 dist/
 .vercel/
+ios/App/Pods/
+ios/App/public/
+ios/DerivedData/
