@@ -12,17 +12,22 @@ const config: CapacitorConfig = {
   ios: {
     contentInset: 'automatic',
     preferredContentMode: 'mobile',
-    scheme: 'StoryCircle'
+    scheme: 'StoryCircle',
+    allowsLinkPreview: false,
+    scrollEnabled: true,
+    limitsNavigationsToAppBoundDomains: true
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 2000,
       backgroundColor: "#E0E6E2",
-      showSpinner: false
+      showSpinner: false,
+      launchAutoHide: true
     },
     StatusBar: {
       style: 'dark',
-      backgroundColor: "#E0E6E2"
+      backgroundColor: "#E0E6E2",
+      overlaysWebView: false
     }
   }
 };
