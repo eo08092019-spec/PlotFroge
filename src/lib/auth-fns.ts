@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie, deleteCookie } from "@tanstack/react-start/server";
 import { eq, gt, and } from "drizzle-orm";
+import bcrypt from "bcryptjs";
 import { db, schema } from "~/db";
 import { generateSessionToken, SESSION_COOKIE, SESSION_MAX_AGE } from "./auth";
 
@@ -133,7 +134,7 @@ export const signUp = createServerFn()
     }
 
     // Hash password
-    const passwordHash = await Bun.password.hash(data.password);
+    const passwordHash = await bcrypt.hash(data.password, 10);
 
     // Normalize reading speed: "moderate" → "average"
     let readingSpeed: "slow" | "average" | "fast" | undefined;
@@ -217,7 +218,7 @@ export const signIn = createServerFn()
     const user = rows[0];
 
     // Verify password
-    const valid = await Bun.password.verify(data.password, user.passwordHash);
+    const valid = await bcrypt.compare(data.password, user.passwordHash);
     if (!valid) {
       throw new Error("Invalid email or password.");
     }

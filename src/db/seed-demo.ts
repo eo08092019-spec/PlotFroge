@@ -5,6 +5,7 @@
  * Usage: bun run src/db/seed-demo.ts
  */
 
+import bcrypt from "bcryptjs";
 import { eq, and } from "drizzle-orm";
 import { db, schema } from "./index";
 
@@ -321,7 +322,7 @@ async function seed() {
       .where(eq(schema.users.id, userId));
     console.log("  🔄 Updated premium status & profile fields");
   } else {
-    const passwordHash = await Bun.password.hash("demo123");
+    const passwordHash = await bcrypt.hash("demo123", 10);
     const inserted = await db
       .insert(schema.users)
       .values({
